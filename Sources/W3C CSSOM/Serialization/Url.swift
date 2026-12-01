@@ -1,0 +1,39 @@
+public import W3C
+
+extension W3C.CSSOM {
+    public struct Url: Sendable, Hashable {
+
+        public let value: Swift.String
+
+        public init(_ value: Swift.String) {
+            self.value = value
+        }
+    }
+}
+
+extension W3C.CSSOM.Url {
+
+    public static func dataUrl(
+        // swift-linter:disable:next raw concept
+        // REASON: RFC_9110.MediaType owns this, but W3C CSSOM has no dependencies and swift-rfc-9110 would bring over a hundred packages into it and into all of CSS.
+        mimeType: Swift.String,
+        base64Data: Swift.String
+    ) -> W3C.CSSOM.Url {
+        let dataUrl = "data:\(mimeType);base64,\(base64Data)"
+        return W3C.CSSOM.Url(dataUrl)
+    }
+}
+
+extension W3C.CSSOM.Url: CustomStringConvertible {
+
+    public var description: Swift.String {
+        return "url(\(serializeString(value)))"
+    }
+}
+
+extension W3C.CSSOM.Url: ExpressibleByStringLiteral {
+
+    public init(stringLiteral value: Swift.String) {
+        self.init(value)
+    }
+}

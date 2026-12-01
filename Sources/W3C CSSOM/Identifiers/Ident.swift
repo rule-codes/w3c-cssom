@@ -1,0 +1,25 @@
+public import W3C
+
+extension W3C.CSSOM {
+    public struct Ident: Sendable, Hashable {
+
+        public let value: Swift.String
+
+        public init(_ value: Swift.String) {
+            self.value = value
+        }
+    }
+}
+
+extension W3C.CSSOM.Ident: ExpressibleByStringLiteral {
+    public init(stringLiteral value: Swift.String) {
+        self.value = value
+    }
+}
+
+extension W3C.CSSOM.Ident: CustomStringConvertible {
+
+    public var description: Swift.String {
+        return serializeIdentifier(value)
+    }
+}
