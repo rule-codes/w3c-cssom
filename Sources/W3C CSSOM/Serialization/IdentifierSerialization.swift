@@ -1,62 +1,62 @@
+/// Every code point the serialization escapes is ASCII; every code point at or above
+/// U+0080 is copied as it is. So the UTF-8 bytes are scanned, and a byte at or above
+/// 0x80, which is part of such a code point, is copied.
 func serializeIdentifier(_ identifier: String) -> String {
     guard !identifier.isEmpty else {
         return ""
     }
 
-    var result = ""
-    let scalars = Array(identifier.unicodeScalars)
+    let bytes = Array(identifier.utf8)
+    var result: [UInt8] = []
+    result.reserveCapacity(bytes.count)
 
-    for (index, scalar) in scalars.enumerated() {
-        let value = scalar.value
-
-        if value == 0x0000 {
-            result.unicodeScalars.append("\u{FFFD}")
+    for (index, byte) in bytes.enumerated() {
+        if byte == 0x00 {
+            result.append(contentsOf: "\u{FFFD}".utf8)
             continue
         }
 
-        if (value >= 0x0001 && value <= 0x001F) || value == 0x007F {
-            result.append(escapeAsCodePoint(scalar))
+        if (byte >= 0x01 && byte <= 0x1F) || byte == 0x7F {
+            result.append(contentsOf: escapeAsCodePoint(byte))
             continue
         }
 
-        if index == 0 && value >= 0x0030 && value <= 0x0039 {
-            result.append(escapeAsCodePoint(scalar))
+        if index == 0 && byte >= 0x30 && byte <= 0x39 {
+            result.append(contentsOf: escapeAsCodePoint(byte))
             continue
         }
 
-        if index == 1 && scalars[0] == "-" && value >= 0x0030 && value <= 0x0039 {
-            result.append(escapeAsCodePoint(scalar))
+        if index == 1 && bytes[0] == 0x2D && byte >= 0x30 && byte <= 0x39 {
+            result.append(contentsOf: escapeAsCodePoint(byte))
             continue
         }
 
-        if index == 0 && scalars.count == 1 && scalar == "-" {
-            result.append("\\-")
+        if index == 0 && bytes.count == 1 && byte == 0x2D {
+            result.append(contentsOf: "\\-".utf8)
             continue
         }
 
-        if isValidIdentifierCharacter(scalar) {
-            result.unicodeScalars.append(scalar)
+        if isValidIdentifierByte(byte) {
+            result.append(byte)
             continue
         }
 
-        result.unicodeScalars.append("\\")
-        result.unicodeScalars.append(scalar)
+        result.append(0x5C)
+        result.append(byte)
     }
 
-    return result
+    return String(decoding: result, as: UTF8.self)
 }
 
-private func isValidIdentifierCharacter(_ scalar: Unicode.Scalar) -> Bool {
-    let value = scalar.value
-
-    return (value >= 0x0041 && value <= 0x005A)
-        || (value >= 0x0061 && value <= 0x007A)
-        || (value >= 0x0030 && value <= 0x0039)
-        || value == 0x002D
-        || value == 0x005F
-        || value >= 0x0080
+private func isValidIdentifierByte(_ byte: UInt8) -> Bool {
+    (byte >= 0x41 && byte <= 0x5A)
+        || (byte >= 0x61 && byte <= 0x7A)
+        || (byte >= 0x30 && byte <= 0x39)
+        || byte == 0x2D
+        || byte == 0x5F
+        || byte >= 0x80
 }
 
-private func escapeAsCodePoint(_ scalar: Unicode.Scalar) -> String {
-    return "\\\(String(scalar.value, radix: 16)) "
+private func escapeAsCodePoint(_ byte: UInt8) -> String.UTF8View {
+    "\\\(String(byte, radix: 16)) ".utf8
 }
