@@ -164,7 +164,7 @@ extension `Performance Tests` {
     struct `W3C.CSSOM.Ident - Performance` {
         @Test(.timeLimit(.minutes(1)))
         func `ident creation 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in (0..<100_000) {
                 _ = W3C.CSSOM.Ident("ident\(i % 100)")
             }
         }

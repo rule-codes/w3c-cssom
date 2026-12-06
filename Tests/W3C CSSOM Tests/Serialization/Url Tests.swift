@@ -169,7 +169,7 @@ extension `Performance Tests` {
     struct `W3C.CSSOM.Url - Performance` {
         @Test(.timeLimit(.minutes(1)))
         func `url creation 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in (0..<100_000) {
                 _ = W3C.CSSOM.Url("path/file\(i % 100).jpg")
             }
         }
@@ -184,7 +184,7 @@ extension `Performance Tests` {
 
         @Test(.timeLimit(.minutes(1)))
         func `data url creation 100K times`() {
-            (0..<100_000).forEach { i in
+            for i in (0..<100_000) {
                 _ = W3C.CSSOM.Url.dataUrl(mimeType: "image/png", base64Data: "data\(i % 100)")
             }
         }
