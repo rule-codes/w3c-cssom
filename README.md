@@ -1,6 +1,6 @@
 # w3c-cssom
 
-Use this package when you build CSS text by hand and need identifiers, strings and URLs serialized the way the CSSOM specifies, so that any value is safe to put in a stylesheet. Start from `Ident` for keywords, `CustomIdent` for author-defined names such as animation names, `DashedIdent` for custom properties, `CSSString` for quoted strings and `Url` for `url()` values. For typed CSS properties and values, use swift-w3c-css.
+Use this package when you build CSS text by hand and need identifiers, strings and URLs serialized the way the CSSOM specifies, so that any value is safe to put in a stylesheet. Start from `Ident` for keywords, `CustomIdent` for author-defined names such as animation names, `DashedIdent` for custom properties, `CSSString` for quoted strings and `Url` for `url()` values. For typed CSS properties and values, use w3c-css.
 
 ## Laws
 
