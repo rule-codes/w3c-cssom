@@ -1,8 +1,7 @@
 public import W3C
 
 extension W3C.CSSOM {
-    /// A locally installed font's name, as `local()` takes it in a `src` descriptor.
-    public struct Local: Sendable, Hashable {
+    @frozen public struct Local: Sendable, Hashable {
 
         public let value: Swift.String
 
@@ -14,7 +13,6 @@ extension W3C.CSSOM {
 
 extension W3C.CSSOM.Local: CustomStringConvertible {
 
-    /// Serialize a LOCAL (CSSOM, section 2.1): `local(`, the name serialized as a string, `)`.
     public var description: Swift.String {
         return "local(\(serializeString(value)))"
     }

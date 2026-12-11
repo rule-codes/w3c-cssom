@@ -1,7 +1,7 @@
 public import W3C
 
 extension W3C.CSSOM {
-    public struct DashedIdent: Sendable, Hashable {
+    @frozen public struct DashedIdent: Sendable, Hashable {
 
         public let value: Swift.String
 

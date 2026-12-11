@@ -1,6 +1,3 @@
-/// Every code point the serialization escapes is ASCII; every code point at or above
-/// U+0080 is copied as it is. So the UTF-8 bytes are scanned, and a byte at or above
-/// 0x80, which is part of such a code point, is copied.
 func serializeIdentifier(_ identifier: String) -> String {
     guard !identifier.isEmpty else {
         return ""
