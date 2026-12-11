@@ -187,3 +187,24 @@ extension `Performance Tests` {
         }
     }
 }
+
+extension `W3C.CSSOM.Ident Tests` {
+    @Suite
+    struct `Identifier escaping` {
+        @Test func `a leading digit, or a digit after a leading hyphen, is a hexadecimal escape`() {
+            #expect(W3C.CSSOM.Ident("1st").description == "\\31 st")
+            #expect(W3C.CSSOM.Ident("-2x").description == "-\\32 x")
+            #expect(W3C.CSSOM.Ident("a1").description == "a1")
+        }
+
+        @Test func `a lone hyphen is escaped with a backslash`() {
+            #expect(W3C.CSSOM.Ident("-").description == "\\-")
+            #expect(W3C.CSSOM.Ident("-a").description == "-a")
+        }
+
+        @Test func `other ASCII characters get a backslash and non-ASCII characters are written as is`() {
+            #expect(W3C.CSSOM.Ident("a.b c#d").description == "a\\.b\\ c\\#d")
+            #expect(W3C.CSSOM.Ident("café-ü_日本").description == "café-ü_日本")
+        }
+    }
+}

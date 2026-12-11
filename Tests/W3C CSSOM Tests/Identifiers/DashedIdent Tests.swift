@@ -207,3 +207,13 @@ extension `Performance Tests` {
         }
     }
 }
+
+extension `W3C.CSSOM.DashedIdent Tests` {
+    @Suite
+    struct Fallback {
+        @Test func `the fallback is written as given, without escaping`() {
+            let ident = W3C.CSSOM.DashedIdent("font")
+            #expect(ident.var(fallback: "\"Helvetica Neue\", a\\b") == "var(--font, \"Helvetica Neue\", a\\b)")
+        }
+    }
+}
