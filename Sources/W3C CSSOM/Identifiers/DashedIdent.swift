@@ -26,11 +26,11 @@ extension W3C.CSSOM.DashedIdent {
     }
 
     public static func `var`(_ name: W3C.CSSOM.DashedIdent) -> Swift.String {
-        return "var(\(name))"
+        `var`(serializeIdentifier(name.value), fallback: nil)
     }
 
     public static func `var`(_ name: W3C.CSSOM.DashedIdent, fallback: Swift.String) -> Swift.String {
-        return "var(\(name), \(fallback))"
+        `var`(serializeIdentifier(name.value), fallback: fallback)
     }
 }
 
@@ -39,14 +39,35 @@ extension W3C.CSSOM.DashedIdent: ExpressibleByStringLiteral {}
 extension W3C.CSSOM.DashedIdent: CustomStringConvertible {
 
     public var description: Swift.String {
-        return "--\(serializeIdentifier(value))"
+        let identifier = serializeIdentifier(value)
+        var result = ""
+        result.reserveCapacity(2 + identifier.utf8.count)
+        result += "--"
+        result += identifier
+        return result
     }
 
     public func `var`() -> Swift.String {
-        return "var(--\(serializeIdentifier(value)))"
+        Self.var(serializeIdentifier(value), fallback: nil)
     }
 
     public func `var`(fallback: Swift.String) -> Swift.String {
-        return "var(--\(serializeIdentifier(value)), \(fallback))"
+        Self.var(serializeIdentifier(value), fallback: fallback)
+    }
+}
+
+extension W3C.CSSOM.DashedIdent {
+
+    private static func `var`(_ identifier: Swift.String, fallback: Swift.String?) -> Swift.String {
+        var result = ""
+        result.reserveCapacity(7 + identifier.utf8.count + (fallback.map { 2 + $0.utf8.count } ?? 0))
+        result += "var(--"
+        result += identifier
+        if let fallback {
+            result += ", "
+            result += fallback
+        }
+        result += ")"
+        return result
     }
 }

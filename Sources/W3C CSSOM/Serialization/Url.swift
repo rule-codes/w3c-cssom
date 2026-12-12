@@ -19,7 +19,12 @@ extension W3C.CSSOM.Url {
         mimeType: Swift.String,
         base64Data: Swift.String
     ) -> W3C.CSSOM.Url {
-        let dataUrl = "data:\(mimeType);base64,\(base64Data)"
+        var dataUrl = ""
+        dataUrl.reserveCapacity(13 + mimeType.utf8.count + base64Data.utf8.count)
+        dataUrl += "data:"
+        dataUrl += mimeType
+        dataUrl += ";base64,"
+        dataUrl += base64Data
         return W3C.CSSOM.Url(dataUrl)
     }
 }
