@@ -1,3 +1,4 @@
+public import IETF_RFC_9110
 public import W3C
 
 extension W3C.CSSOM {
@@ -14,15 +15,14 @@ extension W3C.CSSOM {
 extension W3C.CSSOM.Url {
 
     public static func dataUrl(
-        // swift-linter:disable:next raw concept
-        // REASON: RFC_9110.MediaType owns this, but W3C CSSOM has no dependencies and swift-rfc-9110 would bring over a hundred packages into it and into all of CSS.
-        mimeType: Swift.String,
+        mimeType: IETF.RFC.`9110`.MediaType,
         base64Data: Swift.String
     ) -> W3C.CSSOM.Url {
+        let mediaType = mimeType.value
         var dataUrl = ""
-        dataUrl.reserveCapacity(13 + mimeType.utf8.count + base64Data.utf8.count)
+        dataUrl.reserveCapacity(13 + mediaType.utf8.count + base64Data.utf8.count)
         dataUrl += "data:"
-        dataUrl += mimeType
+        dataUrl += mediaType
         dataUrl += ";base64,"
         dataUrl += base64Data
         return W3C.CSSOM.Url(dataUrl)

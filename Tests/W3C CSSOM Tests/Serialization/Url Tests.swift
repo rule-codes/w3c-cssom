@@ -1,3 +1,4 @@
+import IETF_RFC_9110
 import Testing
 
 @testable import W3C_CSSOM
@@ -57,13 +58,13 @@ struct `W3C.CSSOM.Url Tests` {
         }
 
         @Test func `data url with default quotes`() {
-            let url = W3C.CSSOM.Url.dataUrl(mimeType: "image/png", base64Data: "iVBORw0KGgo=")
+            let url = W3C.CSSOM.Url.dataUrl(mimeType: .init("image", "png"), base64Data: "iVBORw0KGgo=")
             #expect(url.description == "url(\"data:image/png;base64,iVBORw0KGgo=\")")
         }
 
         @Test func `data url with different mime types`() {
-            let pngUrl = W3C.CSSOM.Url.dataUrl(mimeType: "image/png", base64Data: "ABC")
-            let jpegUrl = W3C.CSSOM.Url.dataUrl(mimeType: "image/jpeg", base64Data: "XYZ")
+            let pngUrl = W3C.CSSOM.Url.dataUrl(mimeType: .init("image", "png"), base64Data: "ABC")
+            let jpegUrl = W3C.CSSOM.Url.dataUrl(mimeType: .init("image", "jpeg"), base64Data: "XYZ")
 
             #expect(pngUrl.description == "url(\"data:image/png;base64,ABC\")")
             #expect(jpegUrl.description == "url(\"data:image/jpeg;base64,XYZ\")")
@@ -117,7 +118,7 @@ struct `W3C.CSSOM.Url Tests` {
 
         @Test func `data url with long base64 string`() {
             let longData = String(repeating: "A", count: 100)
-            let url = W3C.CSSOM.Url.dataUrl(mimeType: "image/svg+xml", base64Data: longData)
+            let url = W3C.CSSOM.Url.dataUrl(mimeType: .init("image", "svg+xml"), base64Data: longData)
             #expect(url.description.hasPrefix("url(\"data:image/svg+xml;base64,"))
             #expect(url.description.hasSuffix("\")"))
         }
@@ -185,7 +186,7 @@ extension `Performance Tests` {
         @Test(.timeLimit(.minutes(1)))
         func `data url creation 100K times`() {
             for i in (0..<100_000) {
-                _ = W3C.CSSOM.Url.dataUrl(mimeType: "image/png", base64Data: "data\(i % 100)")
+                _ = W3C.CSSOM.Url.dataUrl(mimeType: .init("image", "png"), base64Data: "data\(i % 100)")
             }
         }
     }

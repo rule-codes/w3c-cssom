@@ -18,19 +18,22 @@ let package = Package(
         )
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/w3c", branch: "main")
+        .package(url: "https://github.com/rule-codes/w3c", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ietf-rfc-9110", branch: "main"),
     ],
     targets: [
         .target(
             name: "W3C CSSOM",
             dependencies: [
-                .product(name: "W3C", package: "w3c")
+                .product(name: "W3C", package: "w3c"),
+                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
             ]
         ),
         .testTarget(
             name: "W3C CSSOM Tests",
             dependencies: [
-                .target(name: "W3C CSSOM")
+                .target(name: "W3C CSSOM"),
+                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
             ]
         ),
     ],
