@@ -31,3 +31,12 @@ extension W3C.CSSOM.CustomIdent: CustomStringConvertible {
         return serializeIdentifier(value)
     }
 }
+
+extension W3C.CSSOM.CustomIdent {
+
+    public func serialize<Buffer: RangeReplaceableCollection>(
+        into buffer: inout Buffer
+    ) where Buffer.Element == UInt8 {
+        serializeIdentifier(value, into: &buffer)
+    }
+}

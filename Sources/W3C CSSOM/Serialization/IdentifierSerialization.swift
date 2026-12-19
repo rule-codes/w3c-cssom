@@ -1,72 +1,61 @@
 func serializeIdentifier(_ identifier: String) -> String {
+    var result: [UInt8] = []
+    result.reserveCapacity(identifier.utf8.count + 8)
+    serializeIdentifier(identifier, into: &result)
+    return String(decoding: result, as: UTF8.self)
+}
+
+func serializeIdentifier<Buffer: RangeReplaceableCollection>(
+    _ identifier: String,
+    into buffer: inout Buffer
+) where Buffer.Element == UInt8 {
     let bytes = identifier.utf8
     guard let first = bytes.first else {
-        return ""
+        return
     }
 
-    var result: String?
-    var run = bytes.startIndex
     var index = bytes.startIndex
     var offset = 0
 
     while index < bytes.endIndex {
         let byte = bytes[index]
         let next = bytes.index(after: index)
-        let escape: Escape? =
-            if byte == 0x00 {
-                .replacement
-            } else if (byte >= 0x01 && byte <= 0x1F) || byte == 0x7F {
-                .codePoint
-            } else if offset == 0 && byte >= 0x30 && byte <= 0x39 {
-                .codePoint
-            } else if offset == 1 && first == 0x2D && byte >= 0x30 && byte <= 0x39 {
-                .codePoint
-            } else if offset == 0 && next == bytes.endIndex && byte == 0x2D {
-                .backslash
-            } else if isValidIdentifierByte(byte) {
-                nil
-            } else {
-                .backslash
-            }
 
-        if let escape {
-            if result == nil {
-                var started = ""
-                started.reserveCapacity(bytes.count + 8)
-                result = started
-            }
-            result?.append(contentsOf: Substring(bytes[run..<index]))
-            switch escape {
-            case .replacement:
-                result?.append("\u{FFFD}")
-
-            case .codePoint:
-                result?.append("\\")
-                result?.append(String(byte, radix: 16))
-                result?.append(" ")
-
-            case .backslash:
-                result?.append("\\")
-                result?.append(Character(Unicode.Scalar(byte)))
-            }
-            run = next
+        if byte == 0x00 {
+            buffer.append(0xEF)
+            buffer.append(0xBF)
+            buffer.append(0xBD)
+        } else if (byte >= 0x01 && byte <= 0x1F) || byte == 0x7F
+            || (offset == 0 && byte >= 0x30 && byte <= 0x39)
+            || (offset == 1 && first == 0x2D && byte >= 0x30 && byte <= 0x39)
+        {
+            buffer.append(0x5C)
+            appendHex(byte, into: &buffer)
+            buffer.append(0x20)
+        } else if offset == 0 && next == bytes.endIndex && byte == 0x2D {
+            buffer.append(0x5C)
+            buffer.append(byte)
+        } else if isValidIdentifierByte(byte) {
+            buffer.append(byte)
+        } else {
+            buffer.append(0x5C)
+            buffer.append(byte)
         }
 
         index = next
         offset += 1
     }
-
-    guard var result else {
-        return identifier
-    }
-    result.append(contentsOf: Substring(bytes[run..<bytes.endIndex]))
-    return result
 }
 
-private enum Escape {
-    case replacement
-    case codePoint
-    case backslash
+private func appendHex<Buffer: RangeReplaceableCollection>(
+    _ byte: UInt8,
+    into buffer: inout Buffer
+) where Buffer.Element == UInt8 {
+    let high = byte >> 4
+    if high != 0 {
+        buffer.append(hexDigit(high))
+    }
+    buffer.append(hexDigit(byte & 0x0F))
 }
 
 private func isValidIdentifierByte(_ byte: UInt8) -> Bool {
@@ -76,4 +65,8 @@ private func isValidIdentifierByte(_ byte: UInt8) -> Bool {
         || byte == 0x2D
         || byte == 0x5F
         || byte >= 0x80
+}
+
+private func hexDigit(_ value: UInt8) -> UInt8 {
+    value < 10 ? 0x30 + value : 0x61 + (value - 10)
 }

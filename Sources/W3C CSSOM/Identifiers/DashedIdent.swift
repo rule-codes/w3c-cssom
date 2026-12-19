@@ -71,3 +71,27 @@ extension W3C.CSSOM.DashedIdent {
         return result
     }
 }
+
+extension W3C.CSSOM.DashedIdent {
+
+    public func serialize<Buffer: RangeReplaceableCollection>(
+        into buffer: inout Buffer
+    ) where Buffer.Element == UInt8 {
+        buffer.append(0x2D)
+        buffer.append(0x2D)
+        serializeIdentifier(value, into: &buffer)
+    }
+
+    public func `var`<Buffer: RangeReplaceableCollection>(
+        into buffer: inout Buffer,
+        fallback: Swift.String? = nil
+    ) where Buffer.Element == UInt8 {
+        buffer.append(contentsOf: "var(--".utf8)
+        serializeIdentifier(value, into: &buffer)
+        if let fallback {
+            buffer.append(contentsOf: ", ".utf8)
+            buffer.append(contentsOf: fallback.utf8)
+        }
+        buffer.append(0x29)
+    }
+}

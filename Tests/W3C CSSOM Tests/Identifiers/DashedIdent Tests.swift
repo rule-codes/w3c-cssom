@@ -217,3 +217,22 @@ extension `W3C.CSSOM.DashedIdent Tests` {
         }
     }
 }
+
+extension `W3C.CSSOM.DashedIdent Tests` {
+    @Suite
+    struct Buffer {
+
+        @Test func `var is appended to a caller-owned buffer`() {
+            var buffer: [UInt8] = Array("a: ".utf8)
+            W3C.CSSOM.DashedIdent("--motion").var(into: &buffer)
+            #expect(String(decoding: buffer, as: UTF8.self) == "a: var(--motion)")
+        }
+
+        @Test func `escapes are appended like description`() {
+            var buffer: [UInt8] = []
+            let ident = W3C.CSSOM.DashedIdent("a b\u{01}1\u{0}")
+            ident.serialize(into: &buffer)
+            #expect(String(decoding: buffer, as: UTF8.self) == ident.description)
+        }
+    }
+}
