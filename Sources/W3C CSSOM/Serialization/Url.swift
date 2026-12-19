@@ -18,7 +18,7 @@ extension W3C.CSSOM.Url {
         mimeType: IETF.RFC.`9110`.MediaType,
         base64Data: Swift.String
     ) -> W3C.CSSOM.Url {
-        let mediaType = mimeType.value
+        let mediaType = mimeType.description
         var dataUrl = ""
         dataUrl.reserveCapacity(13 + mediaType.utf8.count + base64Data.utf8.count)
         dataUrl += "data:"
