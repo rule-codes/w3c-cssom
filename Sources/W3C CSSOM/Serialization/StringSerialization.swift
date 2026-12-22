@@ -1,31 +1,45 @@
 func serializeString(_ string: String) -> String {
-    var result: [UInt8] = [0x22]
-    result.reserveCapacity(string.utf8.count + 2)
-
-    for byte in string.utf8 {
-        if byte == 0x00 {
-            result.append(contentsOf: "\u{FFFD}".utf8)
-            continue
+    var length = 2
+    for byte in string.utf8 { length += escapedLength(byte) }
+    return String(unsafeUninitializedCapacity: length) { memory in
+        var count = 0
+        func append(_ byte: UInt8) {
+            unsafe memory[count] = byte
+            count += 1
         }
+        append(0x22)
+        for byte in string.utf8 {
+            switch byte {
+            case 0x00:
+                append(0xEF)
+                append(0xBF)
+                append(0xBD)
 
-        if (byte >= 0x01 && byte <= 0x1F) || byte == 0x7F {
-            result.append(contentsOf: escapeAsCodePoint(byte))
-            continue
+            case 0x01...0x1F, 0x7F:
+                append(0x5C)
+                if byte >= 0x10 { append(hexDigit(byte >> 4)) }
+                append(hexDigit(byte & 0x0F))
+                append(0x20)
+
+            case 0x22, 0x5C:
+                append(0x5C)
+                append(byte)
+
+            default:
+                append(byte)
+            }
         }
-
-        if byte == 0x22 || byte == 0x5C {
-            result.append(0x5C)
-            result.append(byte)
-            continue
-        }
-
-        result.append(byte)
+        append(0x22)
+        return count
     }
-
-    result.append(0x22)
-    return String(decoding: result, as: UTF8.self)
 }
 
-private func escapeAsCodePoint(_ byte: UInt8) -> String.UTF8View {
-    "\\\(String(byte, radix: 16)) ".utf8
+private func escapedLength(_ byte: UInt8) -> Int {
+    switch byte {
+    case 0x00: 3
+    case 0x01...0x0F: 3
+    case 0x10...0x1F, 0x7F: 4
+    case 0x22, 0x5C: 2
+    default: 1
+    }
 }

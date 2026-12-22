@@ -1,4 +1,5 @@
 func serializeIdentifier(_ identifier: String) -> String {
+    guard needsEscape(identifier) else { return identifier }
     var result: [UInt8] = []
     result.reserveCapacity(identifier.utf8.count + 8)
     serializeIdentifier(identifier, into: &result)
@@ -47,6 +48,19 @@ func serializeIdentifier<Buffer: RangeReplaceableCollection>(
     }
 }
 
+func needsEscape(_ identifier: String) -> Bool {
+    let bytes = identifier.utf8
+    guard let first = bytes.first else { return false }
+    if isDigit(first) { return true }
+    if first == 0x2D {
+        guard let second = bytes.dropFirst().first else { return true }
+        if isDigit(second) { return true }
+    }
+    return !bytes.allSatisfy(isValidIdentifierByte)
+}
+
+private func isDigit(_ byte: UInt8) -> Bool { byte >= 0x30 && byte <= 0x39 }
+
 private func appendHex<Buffer: RangeReplaceableCollection>(
     _ byte: UInt8,
     into buffer: inout Buffer
@@ -67,6 +81,6 @@ private func isValidIdentifierByte(_ byte: UInt8) -> Bool {
         || byte >= 0x80
 }
 
-private func hexDigit(_ value: UInt8) -> UInt8 {
+func hexDigit(_ value: UInt8) -> UInt8 {
     value < 10 ? 0x30 + value : 0x61 + (value - 10)
 }
