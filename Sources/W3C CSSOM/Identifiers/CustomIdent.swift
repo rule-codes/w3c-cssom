@@ -1,7 +1,7 @@
 public import W3C
 
 extension W3C.CSSOM {
-    @frozen public struct CustomIdent: Sendable, Hashable {
+    @frozen public struct CustomIdent: Hashable {
 
         public let value: Swift.String
 
@@ -12,14 +12,6 @@ extension W3C.CSSOM {
         public init(stringLiteral value: Swift.String) {
             self.init(value)
         }
-    }
-}
-
-extension W3C.CSSOM.CustomIdent {
-
-    public static func custom(_ value: Swift.String) -> W3C.CSSOM.CustomIdent {
-
-        return W3C.CSSOM.CustomIdent(value)
     }
 }
 

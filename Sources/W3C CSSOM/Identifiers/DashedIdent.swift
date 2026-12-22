@@ -1,7 +1,7 @@
 public import W3C
 
 extension W3C.CSSOM {
-    @frozen public struct DashedIdent: Sendable, Hashable {
+    @frozen public struct DashedIdent: Hashable {
 
         public let value: Swift.String
 
@@ -16,21 +16,6 @@ extension W3C.CSSOM {
         public init(stringLiteral value: Swift.String) {
             self.init(value)
         }
-    }
-}
-
-extension W3C.CSSOM.DashedIdent {
-
-    public static func custom(_ value: Swift.String) -> W3C.CSSOM.DashedIdent {
-        return W3C.CSSOM.DashedIdent(value)
-    }
-
-    public static func `var`(_ name: W3C.CSSOM.DashedIdent) -> Swift.String {
-        `var`(serializeIdentifier(name.value), fallback: nil)
-    }
-
-    public static func `var`(_ name: W3C.CSSOM.DashedIdent, fallback: Swift.String) -> Swift.String {
-        `var`(serializeIdentifier(name.value), fallback: fallback)
     }
 }
 

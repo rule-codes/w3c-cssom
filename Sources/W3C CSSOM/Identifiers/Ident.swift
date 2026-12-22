@@ -1,7 +1,7 @@
 public import W3C
 
 extension W3C.CSSOM {
-    @frozen public struct Ident: Sendable, Hashable {
+    @frozen public struct Ident: Hashable {
 
         public let value: Swift.String
 

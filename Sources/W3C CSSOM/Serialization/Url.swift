@@ -2,7 +2,7 @@ public import IETF_RFC_9110
 public import W3C
 
 extension W3C.CSSOM {
-    @frozen public struct Url: Sendable, Hashable {
+    @frozen public struct Url: Hashable {
 
         public let value: Swift.String
 
