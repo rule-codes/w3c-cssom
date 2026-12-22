@@ -4,6 +4,13 @@ Use this package when you build CSS text by hand and need identifiers, strings a
 
 Class: standard.
 
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/w3c-cssom", branch: "main")`
+- `.product(name: "W3C CSSOM", package: "w3c-cssom")`
+
 ## Products
 
 - `W3C CSSOM` (library)
