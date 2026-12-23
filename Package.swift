@@ -18,21 +18,26 @@ let package = Package(
         )
     ],
     dependencies: [
+        .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/w3c", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-9110", branch: "main"),
+        .package(url: "https://github.com/rule-codes/whatwg-fetch", branch: "main"),
     ],
     targets: [
         .target(
             name: "W3C CSSOM",
             dependencies: [
+                .product(name: "Byte", package: "byte"),
                 .product(name: "W3C", package: "w3c"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "WHATWG Fetch", package: "whatwg-fetch"),
             ]
         ),
         .testTarget(
             name: "W3C CSSOM Tests",
             dependencies: [
                 .target(name: "W3C CSSOM"),
+                .product(name: "Byte", package: "byte"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
             ]
         ),

@@ -1,3 +1,4 @@
+import Byte
 import IETF_RFC_9110
 import Testing
 
@@ -57,17 +58,15 @@ struct `W3C.CSSOM.Url Tests` {
             #expect(url.description == "url(\"path\\a with\\a newlines\")")
         }
 
-        @Test func `data url with default quotes`() throws {
-            let url = W3C.CSSOM.Url.dataUrl(mimeType: try .init("image/png"), base64Data: "iVBORw0KGgo=")
-            #expect(url.description == "url(\"data:image/png;base64,iVBORw0KGgo=\")")
-        }
+        @Test func `data url takes the shorter form`() throws {
+            let text = try W3C.CSSOM.Url.dataUrl(mimeType: try .init("text/plain"), body: [Byte](utf8: "XYZ"))
+            let bytes = try W3C.CSSOM.Url.dataUrl(
+                mimeType: try .init("image/png"),
+                body: [Byte](repeating: Byte(bitPattern: 0), count: 6)
+            )
 
-        @Test func `data url with different mime types`() throws {
-            let pngUrl = W3C.CSSOM.Url.dataUrl(mimeType: try .init("image/png"), base64Data: "ABC")
-            let jpegUrl = W3C.CSSOM.Url.dataUrl(mimeType: try .init("image/jpeg"), base64Data: "XYZ")
-
-            #expect(pngUrl.description == "url(\"data:image/png;base64,ABC\")")
-            #expect(jpegUrl.description == "url(\"data:image/jpeg;base64,XYZ\")")
+            #expect(text.description == "url(\"data:text/plain,XYZ\")")
+            #expect(bytes.description == "url(\"data:image/png;base64,AAAAAAAA\")")
         }
 
         @Test func `string literal creates url with default quotes`() {
@@ -116,9 +115,9 @@ struct `W3C.CSSOM.Url Tests` {
             #expect(url.description == "url(\"images/文件.jpg\")")
         }
 
-        @Test func `data url with long base64 string`() throws {
-            let longData = String(repeating: "A", count: 100)
-            let url = W3C.CSSOM.Url.dataUrl(mimeType: try .init("image/svg+xml"), base64Data: longData)
+        @Test func `data url with a long binary body`() throws {
+            let body = [Byte](repeating: Byte(bitPattern: 0xFF), count: 100)
+            let url = try W3C.CSSOM.Url.dataUrl(mimeType: try .init("image/svg+xml"), body: body)
             #expect(url.description.hasPrefix("url(\"data:image/svg+xml;base64,"))
             #expect(url.description.hasSuffix("\")"))
         }
@@ -186,7 +185,7 @@ extension `Performance Tests` {
         @Test(.timeLimit(.minutes(1)))
         func `data url creation 100K times`() throws {
             for i in (0..<100_000) {
-                _ = W3C.CSSOM.Url.dataUrl(mimeType: try .init("image/png"), base64Data: "data\(i % 100)")
+                _ = try W3C.CSSOM.Url.dataUrl(mimeType: try .init("image/png"), body: [Byte](utf8: "data\(i % 100)"))
             }
         }
     }

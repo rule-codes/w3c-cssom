@@ -1,5 +1,7 @@
+public import Byte
 public import IETF_RFC_9110
 public import W3C
+public import WHATWG_Fetch
 
 extension W3C.CSSOM {
     @frozen public struct Url: Hashable {
@@ -16,16 +18,10 @@ extension W3C.CSSOM.Url {
 
     public static func dataUrl(
         mimeType: IETF.RFC.`9110`.MediaType,
-        base64Data: Swift.String
-    ) -> W3C.CSSOM.Url {
-        let mediaType = mimeType.description
-        var dataUrl = ""
-        dataUrl.reserveCapacity(13 + mediaType.utf8.count + base64Data.utf8.count)
-        dataUrl += "data:"
-        dataUrl += mediaType
-        dataUrl += ";base64,"
-        dataUrl += base64Data
-        return W3C.CSSOM.Url(dataUrl)
+        body: [Byte]
+    ) throws(WHATWG.Fetch.DataURL.Error) -> W3C.CSSOM.Url {
+        let data = WHATWG.Fetch.DataURL(mimeType: mimeType, body: body)
+        return W3C.CSSOM.Url(try data.serialized())
     }
 }
 
