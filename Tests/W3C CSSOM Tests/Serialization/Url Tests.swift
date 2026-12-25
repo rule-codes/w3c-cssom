@@ -1,6 +1,6 @@
 import Byte
-import IETF_RFC_9110
 import Testing
+import WHATWG_MIMESniff
 
 @testable import W3C_CSSOM
 

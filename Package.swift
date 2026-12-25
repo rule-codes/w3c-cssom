@@ -20,8 +20,8 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/w3c", branch: "main"),
-        .package(url: "https://github.com/rule-codes/ietf-rfc-9110", branch: "main"),
         .package(url: "https://github.com/rule-codes/whatwg-fetch", branch: "main"),
+        .package(url: "https://github.com/rule-codes/whatwg-mimesniff", branch: "main"),
     ],
     targets: [
         .target(
@@ -29,8 +29,8 @@ let package = Package(
             dependencies: [
                 .product(name: "Byte", package: "byte"),
                 .product(name: "W3C", package: "w3c"),
-                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "WHATWG Fetch", package: "whatwg-fetch"),
+                .product(name: "WHATWG MIMESniff", package: "whatwg-mimesniff"),
             ]
         ),
         .testTarget(
@@ -38,7 +38,7 @@ let package = Package(
             dependencies: [
                 .target(name: "W3C CSSOM"),
                 .product(name: "Byte", package: "byte"),
-                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "WHATWG MIMESniff", package: "whatwg-mimesniff"),
             ]
         ),
     ],

@@ -1,7 +1,7 @@
 public import Byte
-public import IETF_RFC_9110
 public import W3C
 public import WHATWG_Fetch
+public import WHATWG_MIMESniff
 
 extension W3C.CSSOM {
     @frozen public struct Url: Hashable {
@@ -17,7 +17,7 @@ extension W3C.CSSOM {
 extension W3C.CSSOM.Url {
 
     public static func dataUrl(
-        mimeType: IETF.RFC.`9110`.MediaType,
+        mimeType: WHATWG.MIMESniff.MIMEType,
         body: [Byte]
     ) throws(WHATWG.Fetch.DataURL.Error) -> W3C.CSSOM.Url {
         let data = WHATWG.Fetch.DataURL(mimeType: mimeType, body: body)
