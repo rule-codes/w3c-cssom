@@ -3,7 +3,7 @@
     import Byte
     import Testing
     import W3C_CSSOM
-    import WHATWG_MIMESniff
+    import WHATWG_Mimesniff
 
     extension Allocations {
         @Test

@@ -1,6 +1,6 @@
 import Byte
 import Testing
-import WHATWG_MIMESniff
+import WHATWG_Mimesniff
 
 @testable import W3C_CSSOM
 

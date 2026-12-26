@@ -1,7 +1,7 @@
 public import Byte
 public import W3C
 public import WHATWG_Fetch
-public import WHATWG_MIMESniff
+public import WHATWG_Mimesniff
 
 extension W3C.CSSOM {
     @frozen public struct Url: Hashable {

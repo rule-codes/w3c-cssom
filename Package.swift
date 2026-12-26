@@ -30,7 +30,7 @@ let package = Package(
                 .product(name: "Byte", package: "byte"),
                 .product(name: "W3C", package: "w3c"),
                 .product(name: "WHATWG Fetch", package: "whatwg-fetch"),
-                .product(name: "WHATWG MIMESniff", package: "whatwg-mimesniff"),
+                .product(name: "WHATWG Mimesniff", package: "whatwg-mimesniff"),
             ]
         ),
         .testTarget(
@@ -38,7 +38,7 @@ let package = Package(
             dependencies: [
                 .target(name: "W3C CSSOM"),
                 .product(name: "Byte", package: "byte"),
-                .product(name: "WHATWG MIMESniff", package: "whatwg-mimesniff"),
+                .product(name: "WHATWG Mimesniff", package: "whatwg-mimesniff"),
             ]
         ),
     ],
