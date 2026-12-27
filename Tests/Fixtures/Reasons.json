@@ -1,0 +1,23 @@
+[
+  {
+    "place": "Sources/W3C CSSOM/Serialization/StringSerialization.swift serializeString unseen",
+    "digest": "17f30e2b20516182-558b7219e2083d71",
+    "claim": "safe",
+    "reason": "The first loop of serializeString adds to length, for each byte, the number of units that the switch in the closure writes for it: 3 up to 0x0F, 4 up to 0x1F and for 0x7F, 2 for a quote and a backslash, 1 for the rest, on top of the 2 quotes. The closure returns count, which is therefore length exactly: never negative and never past the capacity.",
+    "writer": 10044
+  },
+  {
+    "place": "Sources/W3C CSSOM/Serialization/StringSerialization.swift serializeString index",
+    "digest": "67b6f25f0e845da8-558b7219e2083d71",
+    "claim": "safe",
+    "reason": "count starts at 0 and only append moves it, by 1 for each unit written. The first loop of serializeString has counted in length the units of every branch of the switch that calls append, and the 2 quotes, so count is below length, the capacity of memory, at each write.",
+    "writer": 10044
+  },
+  {
+    "place": "Sources/W3C CSSOM/Serialization/StringSerialization.swift serializeString arithmetic",
+    "digest": "869ef5acfffb41c2-558b7219e2083d71",
+    "claim": "safe",
+    "reason": "count grows by 1 for each unit written, and the first loop of serializeString has added up the same units in length, an Int. So count never passes length.",
+    "writer": 10044
+  }
+]
