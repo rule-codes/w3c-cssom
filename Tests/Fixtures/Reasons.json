@@ -19,5 +19,12 @@
     "claim": "safe",
     "reason": "count grows by 1 for each unit written, and the first loop of serializeString has added up the same units in length, an Int. So count never passes length.",
     "writer": 10044
+  },
+  {
+    "place": "Sources/W3C CSSOM/Serialization/IdentifierSerialization.swift needsEscape result",
+    "digest": "262a5a20760b2c48",
+    "claim": "unnoticeable",
+    "reason": "The return is reached only for an empty identifier. With true, serializeIdentifier(_:) writes it through serializeIdentifier(_:into:), which returns at once for no bytes, so the text is empty either way. Without the early return, a one-letter identifier took 10.2 ns in place of 8.8 ns.",
+    "writer": 10044
   }
 ]
