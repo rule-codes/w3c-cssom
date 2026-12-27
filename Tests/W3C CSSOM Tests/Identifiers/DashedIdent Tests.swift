@@ -228,6 +228,12 @@ extension `W3C.CSSOM.DashedIdent Tests` {
             #expect(String(decoding: buffer, as: UTF8.self) == "a: var(--motion)")
         }
 
+        @Test func `var is appended with its fallback`() {
+            var buffer: [UInt8] = Array("a: ".utf8)
+            W3C.CSSOM.DashedIdent("--motion").var(into: &buffer, fallback: "none")
+            #expect(String(decoding: buffer, as: UTF8.self) == "a: var(--motion, none)")
+        }
+
         @Test func `escapes are appended like description`() {
             var buffer: [UInt8] = []
             let ident = W3C.CSSOM.DashedIdent("a b\u{01}1\u{0}")

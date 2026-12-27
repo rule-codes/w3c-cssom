@@ -23,9 +23,7 @@ func serializeIdentifier<Buffer: RangeReplaceableCollection>(
         let next = bytes.index(after: index)
 
         if byte == 0x00 {
-            buffer.append(0xEF)
-            buffer.append(0xBF)
-            buffer.append(0xBD)
+            buffer.append(contentsOf: "\u{FFFD}".utf8)
         } else if (byte >= 0x01 && byte <= 0x1F) || byte == 0x7F
             || (offset == 0 && byte >= 0x30 && byte <= 0x39)
             || (offset == 1 && first == 0x2D && byte >= 0x30 && byte <= 0x39)
@@ -67,9 +65,9 @@ private func appendHex<Buffer: RangeReplaceableCollection>(
 ) where Buffer.Element == UInt8 {
     let high = byte >> 4
     if high != 0 {
-        buffer.append(hexDigit(high))
+        buffer.append(lowHexDigit(high))
     }
-    buffer.append(hexDigit(byte & 0x0F))
+    buffer.append(lowHexDigit(byte))
 }
 
 private func isValidIdentifierByte(_ byte: UInt8) -> Bool {
@@ -81,6 +79,7 @@ private func isValidIdentifierByte(_ byte: UInt8) -> Bool {
         || byte >= 0x80
 }
 
-func hexDigit(_ value: UInt8) -> UInt8 {
-    value < 10 ? 0x30 + value : 0x61 + (value - 10)
+func lowHexDigit(_ byte: UInt8) -> UInt8 {
+    let digit = byte & 0x0F
+    return digit < 10 ? 0x30 + digit : 0x57 + digit
 }

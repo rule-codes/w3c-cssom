@@ -80,6 +80,12 @@ struct `W3C.CSSOM.String Tests` {
             #expect(str.description == "\"Test\\7f ing\"")
         }
 
+        @Test(arguments: Array(1...0x1F) + [0x7F])
+        func `every control character is escaped as its code point`(code: UInt8) {
+            let str = W3C.CSSOM.String("a\(Character(Unicode.Scalar(code)))b")
+            #expect(str.description == "\"a\\\(String(code, radix: 16)) b\"")
+        }
+
         @Test func `null character is replaced with replacement character`() {
 
             let str = W3C.CSSOM.String("Before\u{0000}After")

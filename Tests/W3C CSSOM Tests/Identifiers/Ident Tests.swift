@@ -206,5 +206,41 @@ extension `W3C.CSSOM.Ident Tests` {
             #expect(W3C.CSSOM.Ident("a.b c#d").description == "a\\.b\\ c\\#d")
             #expect(W3C.CSSOM.Ident("café-ü_日本").description == "café-ü_日本")
         }
+
+        @Test func `each printable ASCII character after the first is written in its exact form`() {
+            let text = String(String.UnicodeScalarView((0x20...0x7E).map { Unicode.Scalar($0 as UInt8) }))
+            let expected =
+                #"\ \!\"\#\$\%\&\'\(\)\*\+\,-\.\/0123456789\:\;\<\=\>\?\@"#
+                + #"ABCDEFGHIJKLMNOPQRSTUVWXYZ\[\\\]\^_\`abcdefghijklmnopqrstuvwxyz\{\|\}\~"#
+            #expect(W3C.CSSOM.Ident("a" + text).description == "a" + expected)
+        }
+
+        @Test(arguments: Array(1...0x1F) + [0x7F])
+        func `every control character is a hexadecimal escape`(code: UInt8) {
+            let ident = W3C.CSSOM.Ident("a\(Character(Unicode.Scalar(code)))b")
+            #expect(ident.description == "a\\\(String(code, radix: 16)) b")
+        }
+
+        @Test func `the null character is written as the replacement character`() {
+            #expect(W3C.CSSOM.Ident("a\u{0}b").description == "a\u{FFFD}b")
+            var buffer: [UInt8] = []
+            W3C.CSSOM.Ident("a\u{0}b").serialize(into: &buffer)
+            #expect(buffer == [0x61, 0xEF, 0xBF, 0xBD, 0x62])
+        }
+
+        @Test(arguments: 0...9)
+        func `every digit is escaped at the start and after a leading hyphen only`(digit: Int) {
+            #expect(W3C.CSSOM.Ident("\(digit)").description == "\\3\(digit) ")
+            #expect(W3C.CSSOM.Ident("-\(digit)").description == "-\\3\(digit) ")
+            #expect(W3C.CSSOM.Ident("a\(digit)").description == "a\(digit)")
+            #expect(W3C.CSSOM.Ident("--\(digit)").description == "--\(digit)")
+        }
+
+        @Test func `an empty identifier is written as nothing`() {
+            #expect(W3C.CSSOM.Ident("").description.isEmpty)
+            var buffer: [UInt8] = [0x2E]
+            W3C.CSSOM.Ident("").serialize(into: &buffer)
+            #expect(buffer == [0x2E])
+        }
     }
 }
