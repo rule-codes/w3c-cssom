@@ -210,8 +210,8 @@ extension `W3C.CSSOM.Ident Tests` {
         @Test func `each printable ASCII character after the first is written in its exact form`() {
             let text = String(String.UnicodeScalarView((0x20...0x7E).map { Unicode.Scalar($0 as UInt8) }))
             let expected =
-                #"\ \!\"\#\$\%\&\'\(\)\*\+\,-\.\/0123456789\:\;\<\=\>\?\@"#
-                + #"ABCDEFGHIJKLMNOPQRSTUVWXYZ\[\\\]\^_\`abcdefghijklmnopqrstuvwxyz\{\|\}\~"#
+                ##"\ \!\"\#\$\%\&\'\(\)\*\+\,-\.\/0123456789\:\;\<\=\>\?\@"##
+                + ##"ABCDEFGHIJKLMNOPQRSTUVWXYZ\[\\\]\^_\`abcdefghijklmnopqrstuvwxyz\{\|\}\~"##
             #expect(W3C.CSSOM.Ident("a" + text).description == "a" + expected)
         }
 
