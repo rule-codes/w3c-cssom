@@ -19,7 +19,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
-        .package(url: "https://github.com/rule-codes/w3c", branch: "main"),
+        .package(url: "https://github.com/rule-codes/w3c-publications", branch: "main"),
         .package(url: "https://github.com/rule-codes/whatwg-fetch", branch: "main"),
         .package(url: "https://github.com/rule-codes/whatwg-mimesniff", branch: "main"),
     ],
@@ -28,7 +28,7 @@ let package = Package(
             name: "W3C CSSOM",
             dependencies: [
                 .product(name: "Byte", package: "byte"),
-                .product(name: "W3C", package: "w3c"),
+                .product(name: "W3C", package: "w3c-publications"),
                 .product(name: "WHATWG Fetch", package: "whatwg-fetch"),
                 .product(name: "WHATWG Mimesniff", package: "whatwg-mimesniff"),
             ]
