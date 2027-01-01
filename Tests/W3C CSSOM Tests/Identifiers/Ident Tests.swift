@@ -1,3 +1,4 @@
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 @testable import W3C_CSSOM
@@ -162,14 +163,14 @@ struct `W3C.CSSOM.Ident Tests` {
 extension `Performance Tests` {
     @Suite
     struct `W3C.CSSOM.Ident - Performance` {
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `ident creation 100K times`() {
             for i in (0..<100_000) {
                 _ = W3C.CSSOM.Ident("ident\(i % 100)")
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `ident description 100K times`() {
             let ident = W3C.CSSOM.Ident("block")
             for _ in 0..<100_000 {
@@ -177,7 +178,7 @@ extension `Performance Tests` {
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `ident comparison 100K times`() {
             let ident1 = W3C.CSSOM.Ident("test")
             let ident2 = W3C.CSSOM.Ident("test")

@@ -22,6 +22,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/w3c-publications", branch: "main"),
         .package(url: "https://github.com/rule-codes/whatwg-fetch", branch: "main"),
         .package(url: "https://github.com/rule-codes/whatwg-mimesniff", branch: "main"),
+        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
     ],
     targets: [
         .target(
@@ -39,6 +40,7 @@ let package = Package(
                 .target(name: "W3C CSSOM"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "WHATWG Mimesniff", package: "whatwg-mimesniff"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
     ],

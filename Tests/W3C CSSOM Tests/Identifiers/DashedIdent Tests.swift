@@ -1,3 +1,4 @@
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 @testable import W3C_CSSOM
@@ -183,14 +184,14 @@ struct `W3C.CSSOM.DashedIdent Tests` {
 extension `Performance Tests` {
     @Suite
     struct `W3C.CSSOM.DashedIdent - Performance` {
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `dashed ident creation 100K times`() {
             for i in (0..<100_000) {
                 _ = W3C.CSSOM.DashedIdent("var\(i % 100)")
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `dashed ident description 100K times`() {
             let ident = W3C.CSSOM.DashedIdent("theme-color")
             for _ in 0..<100_000 {
@@ -198,7 +199,7 @@ extension `Performance Tests` {
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `var() function 100K times`() {
             let ident = W3C.CSSOM.DashedIdent("color")
             for _ in 0..<100_000 {

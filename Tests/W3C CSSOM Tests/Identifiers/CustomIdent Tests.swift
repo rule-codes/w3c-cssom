@@ -1,3 +1,4 @@
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 @testable import W3C_CSSOM
@@ -110,14 +111,14 @@ struct `W3C.CSSOM.CustomIdent Tests` {
 extension `Performance Tests` {
     @Suite
     struct `W3C.CSSOM.CustomIdent - Performance` {
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `custom ident creation 100K times`() {
             for i in (0..<100_000) {
                 _ = W3C.CSSOM.CustomIdent("ident\(i % 100)")
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `custom ident description 100K times`() {
             let ident = W3C.CSSOM.CustomIdent("my-animation")
             for _ in 0..<100_000 {

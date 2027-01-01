@@ -1,4 +1,5 @@
 import Byte
+import Standard_Library_Extensions_Test_Support
 import Testing
 import WHATWG_Mimesniff
 
@@ -167,14 +168,14 @@ struct `W3C.CSSOM.Url Tests` {
 extension `Performance Tests` {
     @Suite
     struct `W3C.CSSOM.Url - Performance` {
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `url creation 100K times`() {
             for i in (0..<100_000) {
                 _ = W3C.CSSOM.Url("path/file\(i % 100).jpg")
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `url description generation 100K times`() {
             let url = W3C.CSSOM.Url("images/background.png")
             for _ in 0..<100_000 {
@@ -182,7 +183,7 @@ extension `Performance Tests` {
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `data url creation 100K times`() throws {
             for i in (0..<100_000) {
                 _ = try W3C.CSSOM.Url.dataUrl(mimeType: try .init("image/png"), body: [Byte](utf8: "data\(i % 100)"))

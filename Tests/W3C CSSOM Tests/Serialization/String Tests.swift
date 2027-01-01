@@ -1,3 +1,4 @@
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 @testable import W3C_CSSOM
@@ -215,14 +216,14 @@ struct `W3C.CSSOM.String Tests` {
 extension `Performance Tests` {
     @Suite
     struct `W3C.CSSOM.String - Performance` {
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `string creation 100K times`() {
             for i in (0..<100_000) {
                 _ = W3C.CSSOM.String("string\(i % 100)")
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `string description generation 100K times`() {
             let str = W3C.CSSOM.String("test string")
             for _ in 0..<100_000 {
@@ -230,7 +231,7 @@ extension `Performance Tests` {
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `string with escaping 100K times`() {
             let str = W3C.CSSOM.String("Test\"\\\n")
             for _ in 0..<100_000 {
