@@ -1,4 +1,4 @@
 import Testing
 
-@Suite(.serialized)
+@Suite
 struct `Performance Tests` {}
